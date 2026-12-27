@@ -1,0 +1,53 @@
+{
+  "name": "svm-typescript",
+  "version": "0.1.0",
+  "description": "Run and trace Solana programs and transactions locally with a TypeScript sBPF interpreter.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./errors": {
+      "types": "./dist/error-catalog.d.ts",
+      "default": "./dist/error-catalog.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "svm-ts": "./dist/cli.js",
+    "svm-typescript": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "programs",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "format": "prettier --write src test scripts examples package.json tsconfig.json README.md",
+    "prepack": "npm run build",
+    "verify:package": "node scripts/verify-package.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": ">=2.0.0",
+    "@noble/hashes": ">=2.0.0",
+    "@scure/base": ">=2.0.0",
+    "@types/node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "prettier": ">=3.0.0",
+    "typescript": ">=5.8.0"
+  }
+}

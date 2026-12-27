@@ -1,0 +1,14 @@
+svm-typescript
+
+The unmodified Solana program binaries in programs/ and the counter,
+clock and logging examples in test/fixtures/ are distributed via LiteSVM
+https://github.com/LiteSVM/litesvm/tree/b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6/crates
+under the Apache License 2.0. The SPL projects are maintained at
+https://github.com/solana-program/token
+https://github.com/solana-program/token-2022
+https://github.com/solana-program/associated-token-account
+https://github.com/solana-program/memo
+
+The remaining test ELF files come from Anza's sBPF reference suite
+https://github.com/anza-xyz/sbpf/tree/a8f6c341b47d7e1ea8561fd6323d61d97c729c53/tests/elfs
+under the Apache License 2.0.

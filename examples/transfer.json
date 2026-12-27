@@ -1,0 +1,25 @@
+{
+  "accounts": {
+    "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi": { "lamports": "10000000" }
+  },
+  "transaction": {
+    "feePayer": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+    "signers": ["4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi"],
+    "instructions": [
+      {
+        "programAddress": "11111111111111111111111111111111",
+        "accounts": [
+          {
+            "address": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+            "role": 3
+          },
+          {
+            "address": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR",
+            "role": 1
+          }
+        ],
+        "data": "0200000040420f0000000000"
+      }
+    ]
+  }
+}
