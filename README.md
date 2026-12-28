@@ -2,7 +2,7 @@
 
 Simulate Solana transactions in an in-memory bank, load compiled ELF programs and trace sBPF instructions in Node.js. Compare pre- and post-transaction balances and inspect the fee, logs and execution units.
 
-Node.js 22.15+ · [Solana runtime guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
+Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/svm-typescript/blob/main/FEATURES.md) · [Solana runtime guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
 ## Quick start
 

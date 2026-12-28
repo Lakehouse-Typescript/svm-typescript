@@ -2,11 +2,19 @@
   "name": "svm-typescript",
   "version": "0.1.0",
   "description": "Run and trace Solana programs and transactions locally with a TypeScript sBPF interpreter.",
+  "keywords": [
+    "solana",
+    "svm",
+    "sbpf",
+    "interpreter",
+    "transactions",
+    "typescript"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lakehouse-Typescript/svm-typescript.git"
   },
-  "homepage": "https://github.com/Lakehouse-Typescript/svm-typescript",
+  "homepage": "https://github.com/Lakehouse-Typescript/svm-typescript#readme",
   "bugs": {
     "url": "https://github.com/Lakehouse-Typescript/svm-typescript/issues"
   },
@@ -35,6 +43,8 @@
   "files": [
     "dist",
     "README.md",
+    "FEATURES.md",
+    "GUIDE.md",
     "LICENSE",
     "NOTICE",
     "programs",
