@@ -15,7 +15,7 @@ import {
 } from "./index.js";
 import { check } from "./errors.js";
 
-const help = `svm-ts — local Solana execution
+const help = `Usage: svm-ts <command> [options]
 
   svm-ts assemble SOURCE.s [--version 0..4] > program.bin
   svm-ts inspect PROGRAM.so
@@ -23,10 +23,16 @@ const help = `svm-ts — local Solana execution
   svm-ts run PROGRAM.so [--input HEX] [--limit UNITS] [--trace]
   svm-ts simulate FIXTURE.json [--trace]
 
+  -h, --help  Show this help
+  --version   Print the installed version when used alone
+
 Use --raw with --version 0..4 for a raw instruction file.
 Use - to read a program or fixture from stdin.
 Run accepts serialized program memory. Simulate builds account memory for you.
-Trace events go to stderr. Results go to stdout.`;
+Trace events go to stderr. Results go to stdout.
+
+Example:
+  svm-ts assemble sum.s | svm-ts run - --raw`;
 
 function json(value: unknown) {
   return JSON.stringify(value, (_, v) => {
@@ -48,6 +54,11 @@ function trace(step: TraceStep) {
 }
 
 function main() {
+  if (process.argv.length === 3 && process.argv[2] === "--version") {
+    const pkg = new URL("../package.json", import.meta.url);
+    console.log(JSON.parse(readFileSync(pkg, "utf8")).version);
+    return;
+  }
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {
@@ -174,10 +185,17 @@ function main() {
 try {
   main();
 } catch (e) {
+  const message = e instanceof Error ? e.message : String(e);
+  const invalidFlag =
+    e instanceof TypeError &&
+    "code" in e &&
+    String(e.code).startsWith("ERR_PARSE_ARGS_");
   console.error(
     json({
       error: e instanceof SvmError ? e.code : "Error",
-      message: e instanceof Error ? e.message : String(e),
+      message: invalidFlag
+        ? `${message.split(". To specify a positional argument")[0]}. Run svm-ts --help for usage.`
+        : message,
     }),
   );
   process.exitCode = 1;
