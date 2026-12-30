@@ -15,13 +15,16 @@ import {
 } from "./index.js";
 import { check } from "./errors.js";
 
-const help = `Usage: svm-ts <command> [options]
+const invokedName = process.argv[1]?.split(/[\\/]/).pop();
+const cliName = invokedName === "svm-typescript" ? invokedName : "svm-ts";
 
-  svm-ts assemble SOURCE.s [--version 0..4] > program.bin
-  svm-ts inspect PROGRAM.so
-  svm-ts disassemble PROGRAM.so
-  svm-ts run PROGRAM.so [--input HEX] [--limit UNITS] [--trace]
-  svm-ts simulate FIXTURE.json [--trace]
+const help = `Usage: ${cliName} <command> [options]
+
+  ${cliName} assemble SOURCE.s [--version 0..4] > program.bin
+  ${cliName} inspect PROGRAM.so
+  ${cliName} disassemble PROGRAM.so
+  ${cliName} run PROGRAM.so [--input HEX] [--limit UNITS] [--trace]
+  ${cliName} simulate FIXTURE.json [--trace]
 
   -h, --help  Show this help
   --version   Print the installed version when used alone
@@ -32,7 +35,7 @@ Run accepts serialized program memory. Simulate builds account memory for you.
 Trace events go to stderr. Results go to stdout.
 
 Example:
-  svm-ts assemble sum.s | svm-ts run - --raw`;
+  ${cliName} assemble sum.s | ${cliName} run - --raw`;
 
 function json(value: unknown) {
   return JSON.stringify(value, (_, v) => {
@@ -194,7 +197,7 @@ try {
     json({
       error: e instanceof SvmError ? e.code : "Error",
       message: invalidFlag
-        ? `${message.split(". To specify a positional argument")[0]}. Run svm-ts --help for usage.`
+        ? `${message.split(". To specify a positional argument")[0]}. Run ${cliName} --help for usage.`
         : message,
     }),
   );

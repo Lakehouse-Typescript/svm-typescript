@@ -2,7 +2,7 @@
 
 Simulate a Solana transaction in Node.js and inspect the fee, logs and balances before applying it to an in-memory bank. For a closer look at program execution, load a compiled ELF file and trace its sBPF instructions.
 
-Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/svm-typescript/blob/main/FEATURES.md) · [Solana runtime guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
+Node.js 22.15+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/svm-typescript/blob/main/FEATURES.md) · [Solana runtime guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
 ## Quick start
 
@@ -49,5 +49,11 @@ console.log(svm.getBalance(payer)); // 8995000n
 `simulateTransaction` predicts a recipient balance of `1000000n` while the bank still reports `0n`. Calling `sendTransaction` commits the transfer. The payer has `8995000n` left after the 5,000-lamport fee.
 
 For signed application messages, use [serialized transactions](GUIDE.md#transaction-inputs) so the bank verifies signatures over the original bytes.
+
+## Command line
+
+The package provides `svm-ts`. In a built checkout, run `node dist/cli.js --help` for commands.
+
+Try `node dist/cli.js simulate examples/transfer.json --trace` to follow the sample program. A standalone `--version` identifies the CLI. With `assemble`, the same flag selects the instruction set version.
 
 [Solana Kit](GUIDE.md#use-solana-kit) · [Trace sBPF](GUIDE.md#inspect-sbpf-execution) · [CLI](GUIDE.md#cli) · [Runtime profile](GUIDE.md#runtime-profile)
