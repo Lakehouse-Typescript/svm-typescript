@@ -28,7 +28,6 @@ import {
   MAX_DATA,
   u64,
   type Account,
-  type ReadonlyBytes,
   type AccountInput,
   type LocalTransaction,
   type Invocation,
@@ -39,7 +38,7 @@ import { loadElf, loadRaw, type Executable } from "./elf.js";
 import { check, asError, SvmError } from "./errors.js";
 import type { SbpfVersion } from "./instructions.js";
 import { Meter } from "./memory.js";
-import { syscalls, type Environment, type ReturnData } from "./syscalls.js";
+import { syscalls, type Environment } from "./syscalls.js";
 import { processSystem } from "./system.js";
 import {
   normalize,
@@ -47,7 +46,21 @@ import {
   computeBudget,
   instructionSysvar,
 } from "./transaction.js";
-import { execute, type TraceStep } from "./vm.js";
+import { execute } from "./vm.js";
+import { logReturnData, programError } from "./program-errors.js";
+import type {
+  Receipt,
+  RunOptions,
+  SvmOptions,
+  TransactionInput,
+  TransactionResult,
+} from "./transaction-types.js";
+export {
+  type SvmOptions,
+  type RunOptions,
+  type TransactionResult,
+  type TransactionInput,
+} from "./transaction-types.js";
 
 const bundled = new Map([
   [TOKEN_PROGRAM, "spl_token-3.5.0.so"],
@@ -57,36 +70,6 @@ const bundled = new Map([
 ]);
 const binaries = new Map<string, Buffer>();
 const compiled = new Map<string, Executable>();
-export interface SvmOptions {
-  /** Load the packaged SPL programs on first use. */
-  splPrograms?: boolean;
-  feePerSignature?: bigint;
-  rentPerByte?: bigint;
-  checkRent?: boolean;
-  clock?: Partial<Clock>;
-}
-export interface RunOptions {
-  trace?: (
-    step: TraceStep & { programAddress: string; stackHeight: number },
-  ) => void;
-}
-interface Receipt {
-  instructionIndex?: number;
-  signature?: string;
-  unitsConsumed: number;
-  fee: bigint;
-  logs: string[];
-  returnData?: ReturnData;
-  postAccounts: Map<string, Account | null>;
-  innerInstructions: {
-    index: number;
-    stackHeight: number;
-    instruction: Invocation;
-  }[];
-}
-export type TransactionResult = Receipt &
-  ({ ok: true; error?: never } | { ok: false; error: SvmError });
-export type TransactionInput = LocalTransaction | ReadonlyBytes;
 
 /** Deterministic in-memory bank. Each transaction executes on a private working set. */
 export class SVM {
@@ -563,56 +546,4 @@ export class SVM {
     }
     result.returnData = env.returnData;
   }
-}
-function programError(value: bigint) {
-  const errors = [
-    "",
-    "Custom",
-    "InvalidArgument",
-    "InvalidInstructionData",
-    "InvalidAccountData",
-    "AccountDataTooSmall",
-    "InsufficientFunds",
-    "IncorrectProgramId",
-    "MissingRequiredSignature",
-    "AccountAlreadyInitialized",
-    "UninitializedAccount",
-    "NotEnoughAccountKeys",
-    "AccountBorrowFailed",
-    "MaxSeedLengthExceeded",
-    "InvalidSeeds",
-    "BorshIoError",
-    "AccountNotRentExempt",
-    "UnsupportedSysvar",
-    "IllegalOwner",
-    "MaxAccountsDataAllocationsExceeded",
-    "InvalidRealloc",
-    "MaxInstructionTraceLengthExceeded",
-    "BuiltinProgramsMustConsumeComputeUnits",
-    "InvalidAccountOwner",
-    "ArithmeticOverflow",
-    "Immutable",
-    "IncorrectAuthority",
-  ];
-  if (value <= 0x100000000n) {
-    const code = value & 0xffffffffn;
-    return new SvmError(
-      "Custom",
-      `custom program error: 0x${code.toString(16)}`,
-      undefined,
-      code,
-    );
-  }
-  return new SvmError(
-    value & 0xffffffffn
-      ? "InvalidError"
-      : (errors[Number(value >> 32n)] ?? "InvalidError"),
-  );
-}
-
-function logReturnData(env: Environment, id: string) {
-  if (env.returnData?.data.length)
-    env.log(
-      `Program return: ${id} ${Buffer.from(env.returnData.data).toString("base64")}`,
-    );
 }
