@@ -58,9 +58,24 @@ Try `node dist/cli.js simulate examples/transfer.json --trace` to follow the sam
 
 [Solana Kit](GUIDE.md#use-solana-kit) · [Trace sBPF](GUIDE.md#inspect-sbpf-execution) · [CLI](GUIDE.md#cli) · [Runtime profile](GUIDE.md#runtime-profile)
 
+## Run the example locally
+
+From the repository root, run `npm run demo` after installing dependencies to try the [local example](examples/transfer.mjs). Compare the predicted fee with the recipient’s balance of 1,000,000 after the transfer.
+
 ## Install from source
 
-From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `svm-ts` CLI.
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `svm-ts`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
+
+Pack the checkout and install the archive in a temporary project. The final command prints the version of `svm-ts` from that project.
 
 ```sh
 npm install

@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import { SVM, address, transfer } from "svm-typescript";
 const svm = new SVM();
 const payer = address(new Uint8Array(32).fill(1));

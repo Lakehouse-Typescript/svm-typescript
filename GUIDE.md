@@ -1,6 +1,8 @@
 # SVM TypeScript — Solana runtime guide
 
-[Project and setup](README.md)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Features](FEATURES.md)
+
+[Transaction inputs](#transaction-inputs) · [Use Solana Kit](#use-solana-kit) · [Load a compiled program](#load-a-compiled-program) · [Inspect sBPF execution](#inspect-sbpf-execution) · [CLI](#cli) · [Runtime profile](#runtime-profile) · [Development](#development)
 
 ## Transaction inputs
 
