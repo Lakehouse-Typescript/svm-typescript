@@ -2,7 +2,7 @@
 
 Simulate a Solana transaction in Node.js and inspect the fee, logs and balances before applying it to an in-memory bank. For a closer look at program execution, load a compiled ELF file and trace its sBPF instructions.
 
-Node.js 22.15+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/svm-typescript/blob/main/FEATURES.md) · [Solana runtime guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
+Node.js 22.15+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/svm-typescript/blob/main/FEATURES.md) · [Solana runtime guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
 ## Quick start
 
@@ -57,3 +57,15 @@ The package provides `svm-ts`. In a built checkout, run `node dist/cli.js --help
 Try `node dist/cli.js simulate examples/transfer.json --trace` to follow the sample program. A standalone `--version` identifies the CLI. With `assemble`, the same flag selects the instruction set version.
 
 [Solana Kit](GUIDE.md#use-solana-kit) · [Trace sBPF](GUIDE.md#inspect-sbpf-execution) · [CLI](GUIDE.md#cli) · [Runtime profile](GUIDE.md#runtime-profile)
+
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `svm-ts` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/svm-ts" --version
+```

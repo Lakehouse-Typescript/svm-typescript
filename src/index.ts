@@ -76,3 +76,4 @@ export {
 export type { ReturnData } from "./syscalls.js";
 
 export { assemble, assembleProgram } from "./assembler.js";
+export type { Receipt } from "./transaction-types.js";
