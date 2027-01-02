@@ -1,1 +1,1 @@
-export { SvmError } from "./errors.js";
+export { SvmError, isSvmError } from "./errors.js";

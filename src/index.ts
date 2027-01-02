@@ -17,7 +17,7 @@ export {
   EPOCH_SCHEDULE_SYSVAR,
   LAST_RESTART_SLOT_SYSVAR,
 } from "./accounts.js";
-export { SvmError } from "./errors.js";
+export { SvmError, isSvmError } from "./errors.js";
 export {
   address,
   publicKey,
