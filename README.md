@@ -1,4 +1,4 @@
-# SVM TypeScript
+# SVM TypeScript - Simulate Solana transactions and trace sBPF programs
 
 Simulate a Solana transaction in Node.js and inspect the fee, logs and balances before applying it to an in-memory bank. For a closer look at program execution, load a compiled ELF file and trace its sBPF instructions.
 
